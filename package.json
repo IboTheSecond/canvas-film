@@ -1,0 +1,22 @@
+{
+  "name": "canvas-film",
+  "version": "0.1.0",
+  "description": "Write a short film in JavaScript: canvas frames in, MP4 with a synthesized score out.",
+  "license": "MIT",
+  "author": "hartiilabs",
+  "homepage": "https://github.com/IboTheSecond/canvas-film",
+  "repository": { "type": "git", "url": "git+https://github.com/IboTheSecond/canvas-film.git" },
+  "keywords": ["canvas", "film", "animation", "ffmpeg", "procedural-audio", "generative"],
+  "main": "lib/core.js",
+  "bin": { "canvas-film": "bin/cli.js" },
+  "files": ["lib", "bin", "score", "examples", "site", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:py": "python score/test_synth.py",
+    "example:minimal": "node bin/render.js examples/minimal/film.html --out examples/minimal/out/minimal.mp4 --fps 30",
+    "example:camel": "node bin/render.js examples/camel-keeper/film.html --out examples/camel-keeper/out/camel.mp4 --fps 15",
+    "site:sync": "node scripts/sync-site.js"
+  },
+  "dependencies": { "playwright-core": "^1.49.0" }
+}
