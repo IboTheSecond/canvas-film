@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>canvas-film</title>
+<meta name="description" content="Write a short film in JavaScript. Canvas frames in, MP4 with a synthesized score out.">
+<meta name="theme-color" content="#08060b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308060b'/%3E%3Ccircle cx='16' cy='18' r='7' fill='%23e5322d'/%3E%3Crect y='20' width='32' height='12' fill='%2308060b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top" aria-label="canvas-film"><span class="dot"></span>canvas-film</a>
+  <nav><a href="#how">How it works</a><a href="#code">Code</a><a href="https://github.com/IboTheSecond/canvas-film">GitHub</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">Open source, MIT</p>
+    <h1>Write a short film<br>in <em>JavaScript</em>.</h1>
+    <p class="lede">Canvas frames in, MP4 with a synthesized score out. No editor, no assets, no build step. The picture below is not a video: it is a dozen lines of code, drawing live.</p>
+
+    <figure class="stage">
+      <canvas id="c" width="1920" height="1040" aria-label="A sun rising over dunes, drawn live by the minimal example"></canvas>
+      <div class="bar">
+        <button id="play" type="button" aria-label="Pause">Pause</button>
+        <input id="scrub" type="range" min="0" max="8" step="0.01" value="0" aria-label="Scrub the film">
+        <output id="time">0.0 / 8.0 s</output>
+      </div>
+    </figure>
+
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/IboTheSecond/canvas-film">Get it on GitHub</a>
+      <a class="btn" href="https://hartii-film.pages.dev">Watch the full 60 s film</a>
+    </div>
+    <pre class="cmd"><code>npm i &amp;&amp; npx canvas-film render film.html --out film.mp4</code></pre>
+  </section>
+
+  <section id="how" class="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>draw(t)</h3><p>Each shot is a function of time. Paint the frame with cel-shaded sky, dunes, rigs and type.</p></li>
+      <li><span class="n">2</span><h3>Headless Chromium</h3><p>The CLI steps <code>render(t)</code> frame by frame, so the result is exact, not recorded.</p></li>
+      <li><span class="n">3</span><h3>ffmpeg</h3><p>JPEG frames stream into libx264. Same page, same pixels, every run.</p></li>
+      <li><span class="n">4</span><h3>numpy score</h3><p>Your cue list drives a Python synth: koto, flute, pads, choir, taiko, reverb. Mux and ship.</p></li>
+    </ol>
+  </section>
+
+  <section id="code" class="code">
+    <h2>The whole minimal example</h2>
+    <p class="muted">This is the exact file the canvas above is running (<code>examples/minimal/film.js</code>).</p>
+    <pre class="snippet"><code id="snippet">Loading the example source...</code></pre>
+  </section>
+</main>
+
+<footer>
+  <p>Built by Hartii Labs</p>
+  <p class="links"><a href="https://github.com/IboTheSecond/canvas-film">GitHub</a><a href="https://hartii-film.pages.dev">Full film</a><span>MIT licence</span></p>
+</footer>
+
+<script src="lib/core.js"></script>
+<script src="lib/shots.js"></script>
+<script src="lib/film.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
