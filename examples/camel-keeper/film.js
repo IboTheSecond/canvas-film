@@ -2,7 +2,7 @@
 // Two shots with a crossfade; both draw the same camel from global time, so the animation is continuous across the cut.
 const C = CanvasFilm.core, { sm, ease, lerp, cl } = C.easing;
 C.setup(document.getElementById('c'));
-const Camel = CanvasFilm.rig.quadruped(CanvasFilm.rig.presets.camel);
+const Camel = CanvasFilm.rig.quadruped(CanvasFilm.rig.presets.makeCamel({ red: [255, 45, 74] })); // the film's original red
 
 const TOD = t => lerp(.02, .96, ease(t / 12));              // time of day over the whole film
 const state = t => ({

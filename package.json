@@ -1,6 +1,6 @@
 {
   "name": "canvas-film",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Write a short film in JavaScript: canvas frames in, MP4 with a synthesized score out.",
   "license": "MIT",
   "author": "hartiilabs",

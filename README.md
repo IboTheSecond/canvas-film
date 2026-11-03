@@ -1,10 +1,12 @@
+<img src="assets/camel.svg" width="80">
+
 # canvas-film
 
 Write a short film in JavaScript: canvas frames in, MP4 with a synthesized score out.
 
-Each shot is a function `draw(t)`. A headless Chromium steps it frame by frame, ffmpeg encodes the frames, and a numpy synth turns your cue list into a score. No editor, no assets, no build step. MIT.
+Each shot is a function `draw(t)`. A headless Chromium steps it frame by frame, ffmpeg encodes the frames, and a numpy synth turns your cue list into a score. No editor, no assets, no build step. MIT. It has nothing to do with blockchains: it is a general-purpose tool for making short films in code.
 
-Live demo: the `site/` folder runs the minimal example in your browser. The full 60 s film this came from: https://hartii-film.pages.dev
+Live demo: https://film.hartii.org (the minimal example, running in your browser). The full 60 s film this came from stays at https://hartii-film.pages.dev for now.
 
 ## Quickstart
 
@@ -81,3 +83,5 @@ python score/test_synth.py  # builds a 2 s wav from 3 cues
 `lib/` core, rig, shots. `bin/` CLI. `score/` synth. `examples/` minimal and camel-keeper. `site/` the project page (run `npm run site:sync` after changing `lib/`).
 
 Built by Hartii Labs.
+
+Built by Hartii Labs. Want it built for you? https://hartiilabs.com/build
