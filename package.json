@@ -18,5 +18,5 @@
     "example:camel": "node bin/render.js examples/camel-keeper/film.html --out examples/camel-keeper/out/camel.mp4 --fps 15",
     "site:sync": "node scripts/sync-site.js"
   },
-  "dependencies": { "playwright-core": "^1.49.0" }
+  "dependencies": { "playwright-core": "^1.66.0" }
 }
